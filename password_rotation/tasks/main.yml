@@ -1,0 +1,17 @@
+---
+- name: Attempt OS Password Updates
+  block:
+    - name: Update System User Passwords
+      ansible.builtin.user:
+        name: "{{ item.user }}"
+        password: "{{ item.pass | ansible.builtin.password_hash('sha512') }}"
+        update_password: always
+      loop:
+        - { user: 'root', pass: "{{ root_pass }}" }
+        - { user: 'admin', pass: "{{ admin_pass }}" }
+      no_log: true
+
+  rescue:
+    - name: Record Connection Failure
+      ansible.builtin.set_fact:
+        rotation_failed: true

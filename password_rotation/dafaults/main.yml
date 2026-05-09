@@ -1,0 +1,4 @@
+---
+# Default to false to prevent accidental changes
+rotate_system_passwords: false
+ignore_missing_users: true
